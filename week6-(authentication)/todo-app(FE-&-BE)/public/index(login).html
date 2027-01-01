@@ -1,0 +1,179 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+</head>
+
+<style>
+    body{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #2C2C2C;
+        
+    }
+
+    #mainDiv{
+        height: 450px;
+        width: 450px;
+        margin-right: 40px;
+        border-radius: 10px;
+        background-color: #1E1E1E; 
+    }
+
+    .inputBox{
+        padding: 10px;
+        height: 50px;
+        width: 350px;
+        font-size: medium ;
+        border : none;
+        outline: none;
+        border-radius: 10px;
+        background-color: #2A2A2A; 
+        color: #E0E0E0;   
+    }
+
+    #loginButton{
+        padding: 10px;
+        height: 50px;
+        width: 350px;
+        font-size: 25px ;
+        color: white;
+        font-weight: bold;
+        border : none;
+        outline: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background-color: #0866ff;
+        
+    }
+
+    #loginButton:hover{
+        background-color: #075cbc;
+    }  
+
+    #signUpButton{
+        padding: 10px;
+        height: 50px;
+        width: 200px;
+        font-size: 20px ;
+        color: white;
+        font-weight: bold;
+        border : none;
+        outline: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background-color: #42b72a;
+    }
+
+    #signUpButton:hover{
+        background-color: #269211;
+    }  
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.7.7/axios.min.js"></script>
+
+<script>
+    (async function verifyTokenAndRedirect() {          // Redirects to todos, if already logedin (verified token available)
+        const token = localStorage.getItem("token");
+
+        if (token) {
+            try {
+                const response = await axios.get("http://localhost:3000/verify", {
+                    headers: {
+                        token: token
+                    }
+                })
+                if (response.data === "Token verified") {
+                    window.location.href = "/todos.html"; // <-- use actual valid path
+                } else {
+                    localStorage.removeItem("token");
+                }
+
+            } catch (err) {
+                localStorage.removeItem("token"); // token is probably invalid/expired
+            }
+        }
+    })(); 
+
+
+    async function login() {
+        const username = document.getElementById("usernameInput").value
+        const password = document.getElementById("passwordInput").value
+
+        if(!username || !password) {
+            alert("Enter the Username and Password")
+            return
+        }
+
+        try{
+            const response = await axios.post("http://localhost:3000/login",{
+                username: username,
+                password: password
+            })
+
+            localStorage.setItem("token", response.data.token)
+            window.location.href = "/todos.html"
+        } catch (err) {
+            if (response.status === 403) {
+                alert("Invalid Username or Password.");
+
+                // Removing vlaues of InputBoxes
+                const inputs = document.getElementsByClassName("inputBox");
+                for (let input of inputs) {
+                    input.value = "";
+                }
+                
+                inputs[0].placeholder = "Username";
+                inputs[1].placeholder = "Password";
+            } else {
+                alert("Something went wrong. ");
+
+                // Removing vlaues of InputBoxes
+                const inputs = document.getElementsByClassName("inputBox");
+                for (let input of inputs) {
+                    input.value = "";
+                }
+            
+                inputs[0].placeholder = "Username";
+                inputs[1].placeholder = "Password";
+            }
+        }
+    }   
+    
+
+    function signup() {
+        window.location.href = "/index(signup).html";
+    }
+</script>
+
+<body>
+    <div id = "mainDiv">
+        <H1 style="display: flex; justify-content: center; font-size: 50px; color: white; font-family:system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular', sans-serif;">
+            Todo App 
+        </H1>
+        <div style="display: flex; justify-content: center;">
+            <div style="display: flex; flex-direction: column;">
+                <input class="inputBox" id = "usernameInput" type="text" placeholder="Username">
+                <br>
+                <input class="inputBox" id = "passwordInput" type="password" placeholder="Password">
+            </div>
+        </div>
+        <br>
+        <div style="display: flex; justify-content: center;">
+            <button id = "loginButton" onclick="login()">
+                Log in
+            </button>        
+        </div>
+        <br>
+        <div style="width:90%; border: 1px solid wheat; margin: 0 auto;"></div>    
+        <br>
+        <div style="display: flex; justify-content: center;">
+            <button id="signUpButton" onclick="signup()">
+                Create Account
+            </button>
+        </div>    
+    </div>
+</body>
+</html>

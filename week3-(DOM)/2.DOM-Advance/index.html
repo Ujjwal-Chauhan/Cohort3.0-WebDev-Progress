@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Todo-app</title>
+</head>
+
+<body>
+  <h1>Todo list</h1>
+
+  <div>
+    <input id = "input" type="text"></input>
+    <button id = "addButton" onclick="addTodo()">Add Todo</button>
+  </div>
+
+  <div id = "todoList"></div>
+</body>
+
+
+<script> 
+  // State: Variables
+  let todos = []   
+  let ctr = 1
+    
+  function addTodo() {
+    todos.push({
+      todoID: ctr,
+      title: document.getElementById("input").value
+    })
+    ctr++
+    render()
+  }
+
+  function deleteTodo(index) {
+    todos = todos.filter((todo) => (todo.todoID !== index))   // .filter only returns new list without changing the orginal.
+    render()
+  }   
+
+
+  // Components: BluePrint-(HTML elements)
+  function todoComponent(todo) {    
+    const div = document.createElement("div")
+
+    const todoHeading = document.createElement("h4")
+    todoHeading.textContent = todo.title
+
+    const deleteButton = document.createElement("button")
+    deleteButton.textContent = "Delete"
+    deleteButton.setAttribute("onclick", `deleteTodo(${todo.todoID})`)
+
+    div.appendChild(todoHeading)
+    div.appendChild(deleteButton)
+
+    return div
+  }
+
+
+  // React...  Rendering (Reconcilliation)
+  function render() {   
+    document.getElementById("todoList").innerHTML = " "
+        
+    for (let i=0; i < todos.length; i++) {
+      const element = todoComponent(todos[i])
+      document.getElementById("todoList").appendChild(element)
+    }
+  }   
+
+</script>
+
+</html>

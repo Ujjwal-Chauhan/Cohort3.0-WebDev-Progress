@@ -1,0 +1,129 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>   
+</head>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.7.7/axios.min.js"></script>
+    
+<script>
+    async function signup() {
+        const userName = document.getElementById("signup-username").value
+        const userPassword = document.getElementById("signup-password").value
+
+        await axios.post("http://localhost:3000/signup",{  
+            userName: userName,
+            userPassword: userPassword
+        })
+        alert("you are Signedup") 
+    }
+
+
+    async function signin() {       
+        const userName = document.getElementById("signin-username").value
+        const userPassword = document.getElementById("signin-password").value
+
+        response = await axios.post("http://localhost:3000/signin",{
+            userName: userName,
+            userPassword: userPassword
+        })
+        localStorage.setItem("token", response.data.token)    // Stores the token in the website local storage(Application Tab)..
+        alert("you are SignedIn")
+
+        renderUI()
+    }
+         
+          
+    async function getUserInfo() {
+        response = await axios.get("http://localhost:3000/me",{
+            headers: {
+                token: localStorage.getItem("token")    // send the stored token in the local storage as a header to "/me" endpoint
+            }
+        })
+        document.getElementById("information").innerHTML = "Username: " + response.data.username + "  Password: " + response.data.password
+    }
+
+
+    function logout() {
+        localStorage.removeItem("token")
+        renderUI()  
+    }
+
+
+    function renderUI() {
+        // Clear existing content before rendering new UI
+        document.getElementById("sign-up").innerHTML = ""
+        document.getElementById("sign-in").innerHTML = ""
+        document.getElementById("logout-button").innerHTML = ""
+        document.getElementById("information").innerHTML = ""
+
+        let token = localStorage.getItem("token")
+
+        if(token) {
+            // User Informaiton 
+            getUserInfo()
+
+            // LogOut Button
+            const logOutButton = document.createElement("button")
+            logOutButton.textContent = "LogOut"
+            logOutButton.onclick = logout
+            document.getElementById("logout-button").appendChild(logOutButton)
+        } else {
+            // SignUp Elements
+            const signUp = document.getElementById("sign-up") 
+
+            let signUpUsername = document.createElement("input")
+            signUpUsername.placeholder = "User Name"
+            signUpUsername.type = "text"
+            signUpUsername.id = "signup-username"
+
+            let signUpPassword = document.createElement("input")
+            signUpPassword.placeholder = "Password"
+            signUpPassword.type = "password"
+            signUpPassword.id = "signup-password"
+
+            let signUpButton = document.createElement("button")
+            signUpButton.textContent = "Signup"
+            signUpButton.onclick = signup       // Giving refrence of the signup function (to be executed when the button is clicked)
+                
+            signUp.appendChild(signUpUsername)
+            signUp.appendChild(signUpPassword)
+            signUp.appendChild(signUpButton)
+
+
+            // sign-in elements
+            const signIn = document.getElementById("sign-in");
+
+            let signInUsername = document.createElement("input");
+            signInUsername.placeholder = "User Name";
+            signInUsername.type = "text";
+            signInUsername.id = "signin-username";
+
+            let signInPassword = document.createElement("input");
+            signInPassword.placeholder = "Password";
+            signInPassword.type = "password";
+            signInPassword.id = "signin-password";
+
+            let signInButton = document.createElement("button");
+            signInButton.textContent = "Signin";
+            signInButton.onclick = signin;    // Giving refrence of the signin function (to be executed when the button is clicked)
+
+            signIn.appendChild(signInUsername);
+            signIn.appendChild(signInPassword);
+            signIn.appendChild(signInButton);
+        }
+    }
+
+    window.onload = function () {
+        renderUI();
+    };   
+</script>
+
+<body>
+    <div id = "sign-up"></div>
+    <div id = "sign-in"></div>
+    <div id="information"></div>  
+    <div id ="logout-button"></div>
+</body>
+</html>

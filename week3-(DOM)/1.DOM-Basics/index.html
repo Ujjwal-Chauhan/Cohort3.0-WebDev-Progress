@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+  
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Todo-app</title>
+</head>
+
+<body>
+  <h1>Todo list</h1>
+
+  <div id = "addTodo">
+    <input id = "input" type="text"></input>
+    <button id = "addButton" onclick="addTodo()">Add Todo</button>
+  </div>
+
+  <div id = "todoDiv"></div>
+</body>
+
+<script>
+  let idValue = 1
+
+  function deleteTodo(index) {
+    const element = document.getElementById(index);
+    element.remove() 
+  }
+
+
+  function addTodo() {
+	  const newTodoText = document.getElementById("input").value
+
+	  const newTodoElement = document.createElement("div")
+    newTodoElement.setAttribute("id",idValue)
+
+    const newHeading = document.createElement("h4")
+    newHeading.textContent = `${newTodoText}`
+
+    const deleteButton = document.createElement("button")
+    deleteButton.textContent = "Delete"
+    deleteButton.setAttribute("onclick", `deleteTodo(${idValue})`)
+
+    newTodoElement.appendChild(newHeading)
+    newTodoElement.appendChild(deleteButton)
+
+    idValue += 1
+    
+    document.getElementById("input").value = " "
+
+    document.getElementById("todoDiv").appendChild(newTodoElement)
+  }
+</script>
+
+</html> 

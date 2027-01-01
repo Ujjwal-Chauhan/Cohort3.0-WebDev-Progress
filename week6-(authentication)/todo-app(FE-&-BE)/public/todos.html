@@ -1,0 +1,272 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+
+<style>
+body{
+        display: flex;
+        justify-content: center;
+        background-color: #2C2C2C;
+        color: #E0E0E0;   
+    }
+
+    .parentDiv{
+        border-radius: 20px; 
+        width: 700px;
+        max-height: 600px;
+        margin-top: 50px;
+        background-color: #1E1E1E; 
+        overflow-y: auto;      
+    }
+
+    #heading{
+        margin-left: 40%;
+        font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;
+        color: #ffffff;
+    }
+
+    .addTodoBar{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 40px;  
+        margin-left: 168px;
+        margin-right: 168px;
+        background-color: #2A2A2A; 
+    }
+
+    #todoInput{
+        flex: 1;
+        margin-right: 20px;
+        padding-left: 20px; 
+        padding-top: 10px;
+        padding-bottom: 10px;
+        font-size: large;
+        border: none;
+        outline: none;
+        border-radius: 40px;
+        color: #E0E0E0;
+        background-color: transparent;
+    }
+            
+    #addTodoButton{
+        padding: 15px;
+        padding-left: 25px;
+        padding-right: 25px;
+        font-size: large;
+        border: none;
+        border-radius: 40px;
+        cursor: pointer;
+        background-color: #2979FF;
+        color: white;
+    }
+
+    #addTodoButton:hover {
+        background-color: #1565C0;
+        transform: scale(1.05);
+        transition: 0.2s ease;
+    }
+
+    #todoList{
+        margin: 30px;
+        width: 90%; 
+        box-sizing: border-box; 
+    }
+
+    .todoDiv {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        margin-left: 50px;
+        margin-right: 50px;
+        background-color: #2A2A2A;
+        color: #E0E0E0;
+        padding: 10px;
+        border-radius: 20px;
+    }
+
+    .todoTxt {
+        font-size: 25px;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+        margin-right: 10px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        max-width: 420px;
+    }
+
+    #logoutButton {
+        background-color: #FF5252;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 25px;
+        font-size: large;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    #logoutButton:hover {
+        background-color: #D32F2F;
+        transform: scale(1.05);
+    }
+
+    #deleteButton {
+        font-Size: 18px;
+        padding: 10px;
+        border: none;
+        border-Radius: 10px;
+        background-Color: #B71C1C;  
+        color: #FFCDD2;
+    }
+
+    /* Scroll bar... */
+    ::-webkit-scrollbar {
+    width: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+    background-color: #cdc4c4;  
+    border-radius: 5px; 
+    }
+    
+    ::-webkit-scrollbar-track {
+    background-color: #1E1E1E;
+    }   
+</style>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.7.7/axios.min.js"></script>
+
+<script>
+
+    async function logout() {
+        localStorage.removeItem("token")
+        try {
+            const response = await axios.get("http://localhost:3000/verify", {
+                headers: {
+                    token: localStorage.getItem("token")
+                }
+            })
+        } catch (err) {
+            if (err.response && (err.response.status === 401 || err.response.status === 403)) {
+                window.location.href = "/index(login).html";
+            }
+        }
+    }
+
+    
+    async function existingTodos() {
+        const todoList = await axios.get("http://localhost:3000/todos",{
+            headers: {
+                token: localStorage.getItem("token")
+            }
+        })
+        const todo = todoList.data.map((todo) => {
+            addTodoToDom(todo)
+        }) 
+    }
+    existingTodos() 
+
+    
+    function addTodoToDom(todo) {
+        const todoList = document.getElementById("todoList")
+
+        // Todo Containg Div..
+        const todoDiv = document.createElement("div")
+        todoDiv.classList.add("todoDiv")
+        todoDiv.setAttribute("todo-id", todo.todoId)        // assigning unique id to each todoDiv..
+
+        // Div to store checkBox & todo
+        const todoTxtDiv = document.createElement("div")
+        todoTxtDiv.style.display = "flex"
+        todoTxtDiv.style.justifyContent = "flex-start"
+        todoTxtDiv.style.alignItems = "center"
+        
+        // CheckBox..
+
+        // Todo-txt...
+        const todoTxt = document.createElement("div")
+        todoTxt.classList.add("todoTxt")
+        todoTxt.innerHTML = todo.todoTxt
+
+        // DeleteButton...
+        const deleteButton = document.createElement("button")
+        deleteButton.setAttribute("id", "deleteButton")
+        deleteButton.innerHTML = '<i class="fas fa-trash-alt"></i>'
+        deleteButton.addEventListener('click', () => deleteTodo(todo.todoId))   // giving refrence of the "deleteTodo" function (to be executed when the button is clicked with a specific todoId) 
+        // deleteTodo() function is linked to a specific todoId for each deleteButton when addedToDom... (Therefore when button is clicked it sends the specific todoId to the delete route)
+
+        todoDiv.appendChild(todoTxt)
+        todoDiv.appendChild(deleteButton)
+
+        todoList.appendChild(todoDiv)
+    }
+
+
+    async function addNewTodo() {
+        const todoTxt = document.getElementById("todoInput").value 
+
+        if (!todoTxt){
+            alert("Try adding a task")
+            return
+        }
+        
+        try {
+        const response = await axios.post("http://localhost:3000/todos", 
+        {
+            todoTxt: todoTxt
+        },
+        {
+            headers:{
+                token: localStorage.getItem("token")
+            }
+        })
+        const todo = response.data
+        addTodoToDom(todo)
+        document.getElementById("todoInput").value = "";
+        } catch(err) {
+            console.log(err)
+        }
+    }
+
+
+    async function deleteTodo(id) {
+        try{
+            const response = await axios.delete(`http://localhost:3000/delete-todo/${id}`,{
+                headers: {
+                    token: localStorage.getItem("token")
+                }
+            })
+            const todoDiv = document.querySelector(`[todo-id = '${id}']`)
+            todoDiv.remove()
+        } catch(err) { 
+            console.log(err)
+        }
+    }   
+</script>
+
+
+<body>  
+    <div style="position: absolute; top: 30px; right: 100px;">
+        <button id="logoutButton" onclick="logout()">Logout</button>
+    </div>
+
+    <div class = "parentDiv">
+        <h1 id = "heading">Todo-List</h1>
+        
+        <div class = "addTodoBar">
+            <input type="text" placeholder="Add Your Task" id = "todoInput" >
+            <button id = "addTodoButton" onclick="addNewTodo()"> Add </button>
+        </div>
+
+        <div id = "todoList"></div>
+    </div>
+</body>
+</html>

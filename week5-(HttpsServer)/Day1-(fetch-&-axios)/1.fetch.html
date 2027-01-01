@@ -1,0 +1,44 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id = "dataTitle"></div>
+    <br>
+    <div id = "dataBody"></div>
+</body>
+<script>  
+
+    // JavaScript running in the browser can make HTTP requests to a server using "fetch API"...
+    //  "fetch" always returns a promise --> it doesn’t give you the data instantly — it gives you a Promise that will eventually contain the response, once the server replies.
+    //  .then() is used to handle the result of a Promise once it’s finished --> “When the server responds, do this.”
+
+
+    // Promise chaining approach...
+    fetch("https://jsonplaceholder.typicode.com/posts/1", {
+        method: "GET"
+    })
+    // Handling the resolved response from the fetch promise...
+    .then((response) => (response.json()))     // Parsing incomming JSON data as JS Object (It is an async function)...
+    .then((data) => {
+        const dataDiv = document.getElementById("dataTitle")
+        dataDiv.innerHTML = data.title
+    })
+
+
+    // async - await  approach...
+    async function fetchData() {
+        const res = await fetch("https://jsonplaceholder.typicode.com/posts/1", {
+            method: "GET"
+        })
+        const data = await res.json()  // Parsing incomming JSON data as JS Object (It is an async function)...
+
+        const block =  document.getElementById("dataBody")
+        block.innerHTML = data.body
+    }   
+    fetchData()
+</script>
+</html>  
+
