@@ -1,0 +1,171 @@
+<html>
+    <head>
+        <title> 
+            Visual Studio Code  
+        </title>
+    </head>
+
+
+<style>
+    body {
+        background-color: rgb(14, 14, 24);
+        color:aliceblue
+    }
+
+    .navBar{
+        display: flex;
+        justify-content: space-between;
+        border: thin black;
+        padding-left: 100px;
+        padding-right: 100px;
+        margin-top: 30px;        
+    }
+
+    .toplinks{
+        color: rgb(141, 139, 139);
+        cursor: pointer;
+        padding-left: 10px;
+        font-size: 15px;
+    }
+
+    .toplinks:hover {
+        color: white;
+    }
+
+
+    .roundedBorder{
+        padding: 4px;
+        color: white;
+        border: 2px sold;
+        border-radius: 5px; /* Adjust for roundness */
+        cursor: pointer;
+        border-color: aliceblue ;
+        font-size: 15px;
+        padding-bottom: 5px;
+    }
+
+    .roundedBorder i {
+        position: absolute;
+        left: 10px; /* Adjust icon position */
+        color: gray;
+        background-image: url(https://code.visualstudio.com/assets/icons/search.svg);
+        background-position: 10px center;
+    }
+</style>
+
+<body>
+    <div class="navBar">
+        <div style="display: flex;align-items: center;">
+            <img src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/visual-studio-code-icon.png" height=auto width="25px" > 
+            <span style="font-size: 20; font-weight: bold; color: #ffffff;padding-left: 10px;"> Visual Studio Code </span>
+            <a class="toplinks" target = "_blank" href="https://code.visualstudio.com/docs"> Documents </a>
+            <a class="toplinks" target = "_blank" href="https://code.visualstudio.com/updates/v1_98"> Updates</a>
+            <a class="toplinks" target = "_blank" href="https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode">Blog</a>
+            <a class="toplinks" target = "_blank" href="https://code.visualstudio.com/api">API</a>
+            <a class="toplinks" target = "_blank" href=https://marketplace.visualstudio.com/VSCode>Extensions</a>
+            <a class="toplinks" target = "_blank" href=https://code.visualstudio.com/docs/supporting/faq>FAq</a>
+            <a class="toplinks" target = "_blank" href=https://code.visualstudio.com/docs/copilot/overview>GitHub Copilot</a>
+        </div>
+        <div>
+            <img src="https://code.visualstudio.com/assets/icons/theme-light.svg">
+            <input style = "background-color: rgb(24, 24, 24);margin-left: 5px; margin-right: 5px; font-weight: bold; border: solid wheat 1px; outline:none;" class="roundedBorder" type="text" placeholder = "Search Docs"> 
+            <button style = "background-color:rgb(18, 120, 222) ;font-weight:650; border: none; outline: solid white 1px;" class="roundedBorder"> Download </button>
+        </div>
+    </div>
+    
+    <br>
+    <br>
+
+    <div style="display: flex; align-items: center; justify-content: center;"> 
+        <img style="padding-right: 2px; margin-right: 5px;" src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/github-copilot-white-icon.png" height="20px" width="20px">
+        <span style="padding-right: 2px;">
+            Get
+            <a style="color: rgb(59, 153, 247);" class = "links" target = "_blank" href="https://github.com/features/copilot?ef_id=_k_Cj0KCQjwkN--BhDkARIsAD_mnIpaSNPgcu2HEkyGq0tRyMD1C-gXaqNF4mK9MUmBSg0I93WqvK6s8RQaAuFEEALw_wcB_k_&OCID=AIDcmmz141vxly_SEM__k_Cj0KCQjwkN--BhDkARIsAD_mnIpaSNPgcu2HEkyGq0tRyMD1C-gXaqNF4mK9MUmBSg0I93WqvK6s8RQaAuFEEALw_wcB_k_&gad_source=1&gclid=Cj0KCQjwkN--BhDkARIsAD_mnIpaSNPgcu2HEkyGq0tRyMD1C-gXaqNF4mK9MUmBSg0I93WqvK6s8RQaAuFEEALw_wcB">GitHub Copilot </a>
+            in VS Code
+        </span>      
+    </div >
+
+    <div style="padding-left: 25px ;display: flex; align-items: center; justify-content: center; font-size: 35px;font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen-Sans, Ubuntu, Cantarell, Helvetica Neue, sans-serif;">       
+        <h1>
+            Your code editor. 
+            <div>
+                Redefined with AI.
+            </div>
+        </h1>    
+    </div>
+
+    
+
+    <div style="display: flex;justify-content: center;">
+        <div>
+            <button style="padding: 15px 10px; font-size: 20px; background-color: rgb(34, 115, 196); border-radius: 5px; color: white; font-weight: bold ; margin-right:10px ; cursor: pointer; border:none; outline: solid white 1px;">Download for macOS</button>
+        </div>
+        <div>
+            <button style = "padding: 15px 10px; font-size: 20px; background-color: rgb(50, 49, 49); border-radius: 5px; color: rgb(255, 255, 255); border: none; outline: solid white 1px;">Get Copilot Free</button>
+        </div>
+    </div>
+
+    <br> 
+    <br>
+
+    <div style="display: flex; justify-content: center; align-items: center; position: relative;">
+        <div>
+            <img style="border-radius: 20px;" src="https://code.visualstudio.com/assets/home/hero-background.webp" width="1200", height="800"> 
+        </div>
+        <!-- By flex-box the video and the image get align at the center, the absolute positioning :'removes the video from the normal document flow' which leds to overlaps over the image.  -->
+        <div style="position: absolute;">
+            <video style= "border-radius: 20px;" width="1100px" height="auto" autoplay loop muted src="https://code.visualstudio.com/assets/home/hero-dark-lg.webm">  </video>
+        </div>
+    </div>
+
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+
+    <style>
+        .lowerSection{
+            padding-left:100px;
+            padding-right: 100px;
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+
+    <div class = "lowerSection">
+        <div style="width: 360px;height: 241.46; margin-top: 125px; font-size: 17px;line-height: 160%;font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen-Sans, Ubuntu, Cantarell, Helvetica Neue, sans-serif;">
+            <h2 style="font-weight: 500px;">
+                Multi-file edits
+            </h2>
+            <p>
+                Describe what you want to build in natural language, and Copilot Edits takes care of the rest. Copilot Edits makes changes across files in your codebase with a UI designed for rapid iteration. It's the fastest way to add new functionality to your apps.
+            </p>
+            <a style="color: rgb(59, 153, 247);" href="https://code.visualstudio.com/docs/copilot/copilot-edits">Build with Copilot Edits</a>
+        </div>
+        <div>
+            <img style="border-radius: 20px;" src="https://code.visualstudio.com/assets/home/swimlane-chat-dark.webp" alt="" width="775px" height="560px">
+        </div>
+    </div>
+
+    <br>
+    <br>
+    <br>
+    <br>
+
+    <div class = "lowerSection">
+        <div style="width: 360px;height: 241.46; margin-top: 125px; font-size: 17px;line-height: 160%;font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen-Sans, Ubuntu, Cantarell, Helvetica Neue, sans-serif;">
+            <h2 style="font-weight: 500px;">
+                Code suggestions
+            </h2>
+            <p>
+                Copilot predicts your next thought with Next Edit Suggestions. Use the Tab key to accept AI-powered suggestions right in your editor. Next Edit Suggestions will intelligently suggest where and what to change across your file based on the edits you're making.
+            </p>
+            <a style="color: rgb(59, 153, 247);" href="https://code.visualstudio.com/docs/copilot/ai-powered-suggestions">Pair program with Copilot</a>
+        </div>
+        <div>
+            <img style="border-radius: 20px;" src="https://code.visualstudio.com/assets/home/swimlane-nes-dark.webp" alt="" width="775px" height="560px">
+        </div>
+    </div>
+</body>
+</html>
